@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
@@ -15,3 +16,9 @@ class SummaryRequest(BaseModel):
 @app.post("/summarize")
 def create_summary(request: SummaryRequest) -> list[Sentence]:
     return summarize(request.sentences, request.k)
+=======
+
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/", StaticFiles(directory="web", html=True), name="web")
+>>>>>>> bdc7a2e ( create l'interface for sumray)
