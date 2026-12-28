@@ -96,22 +96,71 @@ async function lireTexte(fichier) {
   }
 }
 
+/* ---------- Lecture des PDF (PDF.js, chargé au premier besoin) ---------- */
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+
+/* Recompose les paragraphes : un PDF coupe les phrases à chaque ligne visuelle. */
+function assemblerPage(elements) {
+  let texte = "", y = null, taille = 0;
+  for (const { str, transform, height } of elements) {
+    if (!str?.trim()) {
+      if (str && texte && !texte.endsWith(" ")) texte += " ";
+      continue;
+    }
+    const nouvelleLigne = y !== null && Math.abs(transform[5] - y) > height * 0.5;
+    if (nouvelleLigne) {
+      const paragraphe = Math.abs(transform[5] - y) > height * 1.8 || Math.abs(height - taille) > 1;
+      texte = texte.trimEnd();
+      if (paragraphe) texte += "\n";
+      else if (!texte.endsWith("-")) texte += " ";
+    }
+    texte += str;
+    y = transform[5];
+    taille = height;
+  }
+  return texte.trim();
+}
+
+/* Les pages sont séparées par un saut de page (\f) pour retrouver leur numéro. */
+async function lirePdf(fichier) {
+  const pdfjs = await import(PDFJS + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+  const pdf = await pdfjs.getDocument({ data: await fichier.arrayBuffer() }).promise;
+  const pages = [];
+  for (let n = 1; n <= pdf.numPages; n += 1) {
+    const page = await pdf.getPage(n);
+    pages.push(assemblerPage((await page.getTextContent()).items));
+  }
+  await pdf.destroy();
+  return pages.join("\n\f\n");
+}
+
 async function importerFichiers(evenement) {
   effacerErreur();
   const champ = evenement.target;
   for (const fichier of champ.files) {
-    if (!fichier.name.toLowerCase().endsWith(".txt")) {
-      afficherErreur(`« ${fichier.name} » n’est pas un fichier .txt.`);
+    const nom = fichier.name.toLowerCase();
+    const estPdf = nom.endsWith(".pdf");
+    if (!estPdf && !nom.endsWith(".txt")) {
+      afficherErreur(`« ${fichier.name} » n’est ni un fichier .txt ni un fichier .pdf.`);
       continue;
     }
     try {
-      const texte = await lireTexte(fichier);
+      $("#resumer").disabled = true;
+      $("#etat").textContent = `Lecture de « ${fichier.name} »…`;
+      const texte = estPdf ? await lirePdf(fichier) : await lireTexte(fichier);
+      if (!texte.trim()) {
+        afficherErreur(`Aucun texte trouvé dans « ${fichier.name} » (un PDF scanné n’est pas lisible).`);
+        continue;
+      }
       retirerDocumentsVides();
-      ajouterDocument(fichier.name.replace(/\.txt$/i, ""), texte);
+      ajouterDocument(fichier.name.replace(/\.(txt|pdf)$/i, ""), texte);
     } catch {
       afficherErreur(`Impossible de lire « ${fichier.name} ».`);
     }
   }
+  $("#resumer").disabled = false;
+  $("#etat").textContent = "";
   champ.value = ""; // permet de réimporter le même fichier
 }
 
@@ -144,12 +193,13 @@ function decouper(doc) {
       const text = segment.trim();
       if (!text) continue;
       const debut = ligne.index + index + segment.indexOf(text);
-      phrases.push({ text, debut, fin: debut + text.length, position: phrases.length });
+      const page = doc.texte.slice(0, debut).split("\f").length;
+      phrases.push({ text, page, debut, fin: debut + text.length, position: phrases.length });
     }
   }
   doc.phrases = phrases;
-  return phrases.map(({ text, position }) =>
-    ({ text, doc_id: doc.id, page: 1, position, lang: doc.lang, score: 0.5 }));
+  return phrases.map(({ text, page, position }) =>
+    ({ text, doc_id: doc.id, page, position, lang: doc.lang, score: 0.5 }));
 }
 
 /* ---------- Appel à l’API ---------- */
@@ -220,7 +270,12 @@ function effacerErreur() {
 /* ---------- Affichage du résultat ---------- */
 const trouverDoc = (docs, p) => docs.find((d) => d.id === p?.doc_id);
 const trouverSource = (docs, p) => trouverDoc(docs, p)?.phrases[p.position];
-const citation = (p) => `${trouverDoc(resultat.docs, p).nom}, phrase ${p.position + 1}`;
+function citation(p) {
+  const doc = trouverDoc(resultat.docs, p);
+  const { page } = trouverSource(resultat.docs, p);
+  const repere = doc.texte.includes("\f") ? `, page ${page}` : "";
+  return `${doc.nom}${repere}, phrase ${p.position + 1}`;
+}
 
 function creerPhrase(p) {
   const bouton = creer("button", "phrase", p.text);
