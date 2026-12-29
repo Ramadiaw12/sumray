@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumer, SUMRAY</title>
+  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="accueil.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">SUMRAY</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="liens">Menu</button>
+    <nav id="liens">
+      <a href="index.html#etapes">Fonctionnement</a>
+      <a href="index.html#profils">Profils</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="bouton" href="app.html" aria-current="page">Résumer</a>
+    </nav>
+  </header>
+
+  <main class="large">
+    <div class="banniere">
+      <h1>Votre table de lecture</h1>
+      <p>Posez vos documents, choisissez votre profil, gardez l’essentiel.</p>
+    </div>
+
+    <fieldset class="bloc">
+      <legend><span class="num">1</span>Choisissez votre profil</legend>
+      <div id="profils" class="profils"></div>
+    </fieldset>
+
+    <section class="bloc" aria-labelledby="titre-docs">
+      <h2 id="titre-docs"><span class="num">2</span>Ajoutez vos documents</h2>
+      <div id="documents" class="documents"></div>
+      <div class="actions">
+        <button type="button" id="ajouter" class="bouton secondaire">Ajouter un texte</button>
+        <label class="bouton secondaire">Importer des fichiers .txt ou .pdf
+          <input type="file" id="fichiers" class="masque" accept=".txt,.pdf,text/plain,application/pdf" multiple>
+        </label>
+      </div>
+    </section>
+
+    <div class="lancement">
+      <button type="button" id="resumer" class="bouton principal">Résumer</button>
+      <p id="etat" role="status"></p>
+      <p id="erreur" class="erreur" role="alert" hidden></p>
+    </div>
+
+    <section id="resultat" class="bloc" aria-labelledby="titre-resultat" hidden>
+      <h2 id="titre-resultat" tabindex="-1"><span class="num">3</span>Votre résumé</h2>
+      <div class="colonnes">
+        <div>
+          <div id="resume" class="feuille"></div>
+          <div class="actions">
+            <button type="button" id="copier" class="bouton secondaire">Copier</button>
+            <button type="button" id="telecharger" class="bouton secondaire">Télécharger (.txt)</button>
+          </div>
+          <p id="retour" role="status"></p>
+        </div>
+        <div>
+          <h3>Textes d’origine</h3>
+          <div id="originaux"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="large">
+      <div><p class="logo">SUMRAY</p><p>Résumé multidocument en français et en anglais.</p></div>
+      <nav aria-label="Pied de page">
+        <a href="index.html#etapes">Fonctionnement</a>
+        <a href="index.html#profils">Profils</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="app.html">Résumer</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

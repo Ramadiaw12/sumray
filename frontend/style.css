@@ -1,0 +1,102 @@
+/* ---------- Palette et typographie ---------- */
+:root {
+  --beige: #F3EBDD;
+  --blanc: #FFFDF9;
+  --marron: #6B4226;
+  --fonce: #3B2416;
+  --caramel: #B9814F; /* décor uniquement : trop clair pour du petit texte */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ombre: 0 6px 24px rgb(59 36 22 / .09);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--beige); color: var(--fonce); font: 1rem/1.65 var(--sans); }
+h1, h2, h3, legend, .marque, .profil strong { font-family: var(--serif); line-height: 1.25; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 500; max-width: 18ch; margin: .5rem 0 1rem; }
+h2, legend { font-size: 1.7rem; font-weight: 500; }
+legend { padding: 0; margin-bottom: 1.2rem; }
+
+/* ---------- Mise en page ---------- */
+.entete, main { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.entete { padding: 3rem 0 2rem; border-bottom: 3px double var(--caramel); }
+.marque { margin: 0; font-size: 1.3rem; letter-spacing: .12em; color: var(--marron); }
+main { padding-bottom: 5rem; }
+.bloc { border: 0; padding: 0; margin: 3.5rem 0 0; min-width: 0; }
+
+/* ---------- Profils : fiches de bibliothèque ---------- */
+.profils { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.profil { position: relative; cursor: pointer; }
+.profil input { position: absolute; opacity: 0; }
+.profil > span {
+  display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: 1.4rem;
+  background: var(--blanc); border: 2px solid transparent; border-radius: 4px 14px 14px 4px;
+  border-left: 6px solid var(--caramel); box-shadow: var(--ombre); transition: transform .2s;
+}
+.profil strong { font-size: 1.35rem; }
+.profil svg { width: 2rem; height: 2rem; color: var(--marron); }
+.profil:hover > span { transform: translateY(-2px); }
+.profil input:checked + span { border-color: var(--marron); background: #FBF1E2; }
+.profil input:focus-visible + span { outline: 3px solid var(--fonce); outline-offset: 3px; }
+
+/* ---------- Documents et champs ---------- */
+.documents { display: grid; gap: 1.2rem; }
+.document { background: var(--blanc); padding: 1.2rem; border-radius: 12px; box-shadow: var(--ombre); }
+.reglages { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.reglages label:first-child { flex: 1 1 14rem; }
+label { font-weight: 600; font-size: .92rem; }
+input[type="text"], select, textarea {
+  display: block; width: 100%; margin-top: .3rem; padding: .65rem .8rem; font: inherit; font-weight: 400;
+  color: var(--fonce); background: var(--blanc); border: 1px solid var(--marron); border-radius: 8px;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.document > label { display: block; margin-top: 1rem; }
+
+/* ---------- Boutons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+.bouton {
+  font: 600 1rem var(--sans); padding: .7rem 1.3rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--marron); transition: background-color .2s;
+}
+.secondaire { background: var(--blanc); color: var(--marron); }
+.secondaire:hover { background: #F8EDDC; }
+.principal { background: var(--marron); color: var(--blanc); font-size: 1.15rem; padding: .9rem 3rem; }
+.principal:hover { background: var(--fonce); }
+.bouton:disabled { opacity: .7; cursor: wait; }
+.bouton:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+.phrase:focus-visible, .evitement:focus { outline: 3px solid var(--fonce); outline-offset: 2px; }
+label.bouton:focus-within { outline: 3px solid var(--fonce); outline-offset: 2px; }
+.masque, .evitement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.evitement:focus { width: auto; height: auto; clip-path: none; background: var(--blanc); padding: .6rem; z-index: 2; }
+
+/* ---------- Lancement et messages ---------- */
+.lancement { margin-top: 3rem; text-align: center; }
+.erreur { color: #8A1F11; background: #FBE9E4; padding: .8rem 1rem; border-radius: 8px; }
+.charge::after {
+  content: ""; display: inline-block; width: .9em; height: .9em; margin-left: .7rem;
+  border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: tourne .8s linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* ---------- Résultat ---------- */
+.colonnes { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.feuille, .original { background: var(--blanc); border-radius: 6px; box-shadow: var(--ombre); padding: 1.5rem; }
+.feuille { animation: apparait .35s ease-out; }
+@keyframes apparait { from { opacity: 0; } }
+.feuille ul, .feuille ol { padding-left: 1.3rem; }
+.feuille li { margin-bottom: .8rem; }
+.phrase { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.phrase:hover { text-decoration: underline; text-decoration-color: var(--caramel); }
+.source { display: block; font-size: .85rem; color: var(--marron); }
+.original { margin-bottom: 1rem; max-height: 24rem; overflow: auto; }
+.original h4 { margin: 0 0 .5rem; font: 600 1.1rem var(--serif); }
+.original p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.surligne { background: #F2D29B; color: var(--fonce); }
+.phrase, .feuille h3 { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Lien de retour vers l’accueil */
+.marque a { color: inherit; text-decoration: none; }

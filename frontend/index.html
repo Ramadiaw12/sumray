@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUMRAY, résumez plusieurs documents</title>
+  <link rel="stylesheet" href="accueil.css">
+  <script src="accueil.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#haut">SUMRAY</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="liens">Menu</button>
+    <nav id="liens">
+      <a href="#etapes">Fonctionnement</a>
+      <a href="#profils">Profils</a>
+      <a href="#faq">FAQ</a>
+      <a class="bouton" href="app.html">Résumer</a>
+    </nav>
+  </header>
+
+  <main id="haut">
+    <section class="hero large">
+      <div>
+        <h1>Plusieurs documents, les phrases essentielles.</h1>
+        <p>SUMRAY résume vos textes en français et en anglais, et montre d’où vient chaque phrase.</p>
+        <a class="bouton" href="app.html">Résumer mes documents</a>
+      </div>
+      <div class="pile" aria-hidden="true">
+        <div class="page"><i></i><i class="marque"></i><i></i><i></i></div>
+        <div class="rayon"></div>
+        <div class="page synthese"><i class="marque"></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section id="etapes" class="large">
+      <h2>Comment ça marche</h2>
+      <ol class="etapes">
+        <li><h3>Ajoutez</h3><p>Collez vos textes ou importez des fichiers .txt ou .pdf.</p></li>
+        <li><h3>Résumez</h3><p>Choisissez votre profil et lancez le résumé.</p></li>
+        <li><h3>Vérifiez</h3><p>Cliquez sur une phrase pour la retrouver dans son texte.</p></li>
+      </ol>
+    </section>
+
+    <section id="profils" class="large">
+      <h2>Un résumé à votre mesure</h2>
+      <div class="fiches">
+        <article><h3>Étudiant</h3><p>Réviser vite</p><small>5 phrases en points clés</small></article>
+        <article><h3>Chercheur</h3><p>Comparer les sources</p><small>8 phrases groupées par document</small></article>
+        <article><h3>Enseignant</h3><p>Préparer un cours</p><small>6 phrases en plan numéroté</small></article>
+        <article><h3>Professionnel</h3><p>Décider vite</p><small>3 phrases en synthèse courte</small></article>
+      </div>
+    </section>
+
+    <section class="trace">
+      <div class="large">
+        <h2>Chaque phrase garde sa source</h2>
+        <p>Exemple illustratif : cliquez sur une phrase du résumé.</p>
+        <div class="duo">
+          <div>
+            <button type="button" class="ex" data-cible="s1">La bibliothèque ouvre aussi le samedi.</button>
+            <button type="button" class="ex" data-cible="s2">Les prêts durent trois semaines.</button>
+          </div>
+          <blockquote>
+            <p>Le nouvel horaire est affiché. <span id="s1">La bibliothèque ouvre aussi le samedi.</span></p>
+            <p><span id="s2">Les prêts durent trois semaines.</span> Ils peuvent être renouvelés.</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="large etroit">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelles langues sont acceptées ?</summary><p>Le français et l’anglais. Vous indiquez la langue de chaque document.</p></details>
+      <details><summary>Quels fichiers puis-je ajouter ?</summary><p>Des fichiers .txt et des PDF contenant du texte (pas de scans). Vous pouvez aussi coller du texte.</p></details>
+      <details><summary>Les phrases sont-elles réécrites ?</summary><p>Non. Le résumé reprend des phrases de vos documents.</p></details>
+    </section>
+
+    <section class="appel large">
+      <h2>Vos documents sont prêts ?</h2>
+      <a class="bouton" href="app.html">Commencer un résumé</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="large">
+      <div><p class="logo">SUMRAY</p><p>Résumé multidocument en français et en anglais.</p></div>
+      <nav aria-label="Pied de page">
+        <a href="#etapes">Fonctionnement</a>
+        <a href="#profils">Profils</a>
+        <a href="#faq">FAQ</a>
+        <a href="app.html">Résumer</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

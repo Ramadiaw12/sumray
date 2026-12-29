@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap");
+:root {
+  --beige: #F3EBDD; --blanc: #FFFDF9; --marron: #6B4226; --fonce: #3B2416; --caramel: #B9814F;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ombre: 0 12px 32px rgb(59 36 22 / .12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--beige); color: var(--fonce); font: 1.05rem/1.65 "Nunito Sans", system-ui, sans-serif; }
+h1, h2, h3, .logo { font-family: var(--serif); line-height: 1.15; font-weight: 500; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
+.large { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+section { padding-block: 4.5rem; }
+
+/* Navigation en pilule */
+.nav {
+  position: sticky; top: .8rem; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+  width: min(72rem, 100% - 1.5rem); margin: .8rem auto 0; padding: .6rem .7rem .6rem 1.5rem;
+  background: rgb(255 253 249 / .88); backdrop-filter: blur(12px); border-radius: 999px;
+}
+.nav.defile { box-shadow: var(--ombre); }
+.logo { font-size: 1.3rem; letter-spacing: .1em; text-decoration: none; }
+nav { display: flex; gap: 1.6rem; align-items: center; }
+nav a { text-decoration: none; }
+nav a:not(.bouton):hover { text-decoration: underline; }
+.bouton {
+  display: inline-block; padding: .7rem 1.4rem; border-radius: 999px;
+  background: var(--marron); color: var(--blanc); font-weight: 600; text-decoration: none;
+}
+.bouton:hover { background: var(--fonce); }
+.menu { display: none; font: 600 1rem system-ui; min-height: 44px; padding: 0 1.2rem; border: 1px solid var(--marron); border-radius: 999px; background: none; color: var(--fonce); }
+
+/* Hero et rayon */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; min-height: 80vh; }
+.pile { position: relative; height: 23rem; }
+.page { position: absolute; width: 65%; padding: 1.6rem; background: var(--blanc); border-radius: 6px; box-shadow: var(--ombre); transform: rotate(-5deg); }
+.page i { display: block; height: .65rem; margin: .9rem 0; background: #E6DAC6; border-radius: 9px; }
+.page i.marque { background: #E9B978; }
+.synthese { right: 0; bottom: 0; transform: rotate(3deg); }
+.rayon { position: absolute; z-index: 2; left: 25%; top: 26%; width: 52%; height: 3px; background: var(--caramel); transform-origin: left; rotate: 34deg; animation: trait 1.2s .3s both; }
+@keyframes trait { from { scale: 0 1; } }
+
+/* Étapes et profils */
+.etapes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: e; }
+.etapes li { counter-increment: e; border-top: 2px solid var(--caramel); }
+.etapes li::before { content: counter(e); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-top: -1.3rem; border-radius: 50%; background: var(--fonce); color: var(--blanc); }
+.fiches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.fiches article { padding: 1.5rem; background: var(--blanc); border-top: 8px solid var(--caramel); border-radius: 4px 4px 20px 20px; box-shadow: var(--ombre); }
+.fiches h3 { margin: 0; font-size: 1.5rem; }
+
+/* Démonstration */
+.trace { background: var(--fonce); color: var(--blanc); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.ex { display: block; width: 100%; margin-bottom: .8rem; padding: 1rem; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid var(--caramel); border-radius: 14px; cursor: pointer; }
+.ex[aria-pressed="true"] { background: var(--marron); }
+blockquote { margin: 0; padding: 1.5rem 2rem; background: var(--blanc); color: var(--fonce); border-radius: 6px; font-family: var(--serif); }
+blockquote span.actif { background: #F2D29B; }
+
+/* FAQ, appel final, pied de page */
+.etroit { max-width: 46rem; }
+details { border-bottom: 1px solid var(--caramel); padding: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+.appel { text-align: center; background: var(--blanc); border-radius: 32px; margin-bottom: 4rem; box-shadow: var(--ombre); }
+.appel h2 { margin-top: 0; }
+footer { background: var(--fonce); color: var(--blanc); padding: 3rem 0; border-radius: 32px 32px 0 0; }
+footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+footer nav { flex-wrap: wrap; }
+
+/* Tablette et mobile */
+@media (max-width: 900px) {
+  .hero, .duo { grid-template-columns: 1fr; }
+  .fiches { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .js .menu { display: block; }
+  .nav { flex-wrap: wrap; border-radius: 28px; }
+  .js #liens { display: none; }
+  .nav nav { width: 100%; flex-direction: column; padding: 1rem 0; }
+  .js #liens.ouvert { display: flex; }
+  .etapes, .fiches { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rayon { animation: none; }
+}
