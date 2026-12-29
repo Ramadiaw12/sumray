@@ -1,3 +1,5 @@
+# TF-IDF et TextRank: ici, il implémente le mécanisme de classement des phrases (Sentence Ranking) utilisé dans le résumé extractif
+#attribuer un score d'importance à chaque phrase d'un document pour permettre au système de sélectionner les phrases les plus pertinentes dans le résumé final
 from dataclasses import replace
 
 import networkx as nx
